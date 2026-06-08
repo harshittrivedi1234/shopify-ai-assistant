@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopBot – AI Shopping Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- ── Background canvas ── -->
+  <div class="bg-layer">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ── Main layout ── -->
+  <div class="layout">
+
+    <!-- Side panel -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🛍</span>
+        <span class="brand-name">ShopBot</span>
+      </div>
+      <p class="brand-tagline">Your personal AI shopping assistant</p>
+
+      <div class="sidebar-features">
+        <div class="feature-item">
+          <span class="feat-icon">📦</span>
+          <span>View all your orders</span>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">✨</span>
+          <span>AI-powered recommendations</span>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">⚡</span>
+          <span>Order in seconds</span>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">🔒</span>
+          <span>Secure & private</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Powered by <strong>Groq × LangGraph</strong></p>
+      </div>
+    </aside>
+
+    <!-- Chat panel -->
+    <main class="chat-panel">
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="avatar-wrap">
+          <div class="bot-avatar">🤖</div>
+          <div class="status-dot"></div>
+        </div>
+        <div class="header-info">
+          <h2>ShopBot</h2>
+          <span class="online-badge">● Online</span>
+        </div>
+        <button class="reset-btn" id="resetBtn" title="Start over">↺ Reset</button>
+      </header>
+
+      <!-- Email gate -->
+      <section class="email-gate" id="emailGate">
+        <div class="gate-card">
+          <div class="gate-icon">✉️</div>
+          <h3>Welcome to ShopBot!</h3>
+          <p>Enter your Gmail address to view your orders and start shopping.</p>
+          <div class="input-row">
+            <input
+              type="email"
+              id="emailInput"
+              placeholder="yourname@gmail.com"
+              autocomplete="email"
+              spellcheck="false"
+            />
+            <button id="emailSubmitBtn" class="btn-primary">
+              <span>Let's go</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+          <p class="gate-note" id="emailError"></p>
+        </div>
+      </section>
+
+      <!-- Chat area -->
+      <section class="chat-area hidden" id="chatArea">
+        <div class="messages" id="messages"></div>
+
+        <!-- Input bar -->
+        <div class="input-bar">
+          <input
+            type="text"
+            id="msgInput"
+            placeholder="Type a message…"
+            autocomplete="off"
+            maxlength="500"
+          />
+          <button class="send-btn" id="sendBtn" title="Send">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
